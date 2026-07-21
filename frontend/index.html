@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GitHub Intel — AI-Powered GitHub Analyzer | Arush Labs</title>
+<meta name="description" content="Analyze any GitHub profile — repository health, README score, and AI-powered improvement suggestions. Free to start." />
+<meta property="og:title" content="GitHub Intel — AI-Powered GitHub Analyzer" />
+<meta property="og:description" content="Repository health scoring, README scoring, and AI suggestions for any public GitHub profile." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="#home" class="brand"><span class="mark">GI</span> GitHub Intel</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://arushkumar-aiml.github.io" target="_blank" rel="noopener">Arush Labs</a>
+    </div>
+    <a class="nav-cta" href="#demo">Try it free →</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="mobile-menu">
+    <a href="#home">Home</a>
+    <a href="#demo">Live Demo</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap hero-inner">
+    <span class="badge-pill">✦ From Arush Labs</span>
+    <h1>Know exactly how your <span class="accent">GitHub profile</span> stacks up.</h1>
+    <p class="lede">Repository health scoring, README scoring, and AI-powered suggestions — for your profile or any public GitHub user.</p>
+    <div class="cta-row center" style="margin-bottom:1rem;">
+      <a class="btn btn-primary" href="#demo">Try it free →</a>
+      <a class="btn btn-ghost" href="#pricing">See pricing</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Live demo</div>
+      <h2>Analyze any GitHub username</h2>
+      <p>Free tier · no signup required for a quick look</p>
+    </div>
+
+    <div class="demo-box">
+      <div class="demo-input-row">
+        <input type="text" id="username-input" placeholder="e.g. torvalds" autocomplete="off">
+        <button class="btn btn-primary" id="analyze-btn">Analyze</button>
+      </div>
+      <div class="demo-loading" id="demo-loading">Fetching profile data…</div>
+      <div class="demo-error" id="demo-error"></div>
+      <div class="demo-results glass" id="demo-results" style="padding:1.75rem;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Features</div>
+      <h2>What GitHub Intel checks</h2>
+    </div>
+    <div class="card-grid" data-reveal>
+      <div class="p-card"><div class="p-icon">👤</div><h3>Profile Analysis</h3><p class="desc">Followers, repos, account age, and activity at a glance.</p></div>
+      <div class="p-card"><div class="p-icon">💚</div><h3>Repository Health</h3><p class="desc">A transparent 0–100 score based on real, explainable factors — not a black box.</p></div>
+      <div class="p-card"><div class="p-icon">📄</div><h3>README Score</h3><p class="desc">Checks for installation docs, usage examples, license, and structure.</p></div>
+      <div class="p-card"><div class="p-icon">🤖</div><h3>AI Suggestions</h3><p class="desc">Claude-generated, specific improvement suggestions — Pro & Enterprise.</p></div>
+      <div class="p-card"><div class="p-icon">⚔️</div><h3>Compare Users</h3><p class="desc">Side-by-side comparison of two GitHub profiles.</p></div>
+      <div class="p-card"><div class="p-icon">🔑</div><h3>API Access</h3><p class="desc">Every account gets an API key — script it, embed it, automate it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Start free, upgrade when you need more</h2>
+    </div>
+    <div class="pricing-grid" data-reveal>
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="amount">$0<span class="per"> forever</span></div>
+        <ul>
+          <li>20 analyses / day</li>
+          <li>Repository & README scoring</li>
+          <li>Profile comparison</li>
+          <li>CLI access</li>
+        </ul>
+        <a class="btn btn-ghost" href="#demo">Try it free</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Pro</h3>
+        <div class="amount">$15<span class="per"> / month</span></div>
+        <ul>
+          <li>1,000 analyses / day</li>
+          <li>AI-powered suggestions</li>
+          <li>API key access</li>
+          <li>Priority rate limits</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="pro" onclick="startCheckout('pro')">Upgrade to Pro</button>
+      </div>
+      <div class="price-card">
+        <h3>Enterprise</h3>
+        <div class="amount">$49<span class="per"> / month</span></div>
+        <ul>
+          <li>100,000 analyses / day</li>
+          <li>AI-powered suggestions</li>
+          <li>Team API keys</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn btn-ghost" data-plan="enterprise" onclick="startCheckout('enterprise')">Upgrade to Enterprise</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <p>© 2026 GitHub Intel · An Arush Labs product</p>
+    <div class="foot-links">
+      <a href="https://github.com/arushkumar-aiml/GitHub-Intel-AI" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@arushlabs.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
