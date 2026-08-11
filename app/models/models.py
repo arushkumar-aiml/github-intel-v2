@@ -30,7 +30,6 @@ class User(Base):
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     api_keys = relationship("ApiKey", back_populates="user", cascade="all, delete-orphan")
-    subscription = relationship("Subscription", back_populates="user", uselist=False, cascade="all, delete-orphan")
     analysis_logs = relationship("AnalysisLog", back_populates="user", cascade="all, delete-orphan")
 
 
@@ -57,14 +56,3 @@ class AnalysisLog(Base):
     user = relationship("User", back_populates="analysis_logs")
 
 
-class Subscription(Base):
-    __tablename__ = "subscriptions"
-
-    id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
-    stripe_subscription_id = Column(String, nullable=True)
-    stripe_price_id = Column(String, nullable=True)
-    status = Column(String, nullable=True)
-    updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
-
-    user = relationship("User", back_populates="subscription")

@@ -1,20 +1,15 @@
 """Core product endpoints: profile analysis and comparison."""
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
-
-from app.core.database import get_db
-from app.deps import get_current_user, check_and_log_rate_limit, require_ai_entitlement
-from app.models.models import User
+from fastapi import APIRouter
 from app.schemas.schemas import ProfileAnalysis, RepoSummary, ScoreBreakdown, CompareRequest, CompareResponse
-from app.services.github_client import GitHubClient, GitHubAPIError, account_age_days
-from app.services import scoring
-from app.services.ai_suggestions import generate_suggestions, AISuggestionsUnavailable
-from fastapi import HTTPException, status
+from services.github_client import GitHubClient, GitHubAPIError, account_age_days
+from services import scoring
+from services.ai_suggestions import generate_suggestions, AISuggestionsUnavailable
+from fastapi import HTTPException
 
 router = APIRouter(prefix="/api", tags=["analyze"])
 
 
-def _analyze_username(username: str, db: Session, user: User | None, want_ai: bool) -> ProfileAnalysis:
+def _analyze_username(username: str, want_ai: bool) -> ProfileAnalysis:
     client = GitHubClient()
 
     try:
@@ -51,7 +46,6 @@ def _analyze_username(username: str, db: Session, user: User | None, want_ai: bo
 
     ai_suggestions = None
     if want_ai:
-        require_ai_entitlement(user)
         try:
             ai_suggestions = generate_suggestions(
                 profile, top_repos_raw[0] if top_repos_raw else None,
@@ -59,8 +53,6 @@ def _analyze_username(username: str, db: Session, user: User | None, want_ai: bo
             )
         except AISuggestionsUnavailable as exc:
             ai_suggestions = [f"AI Suggestions unavailable: {exc}"]
-
-    check_and_log_rate_limit(db, user, username, used_ai=bool(want_ai))
 
     return ProfileAnalysis(
         username=profile.get("login", username),
@@ -74,7 +66,7 @@ def _analyze_username(username: str, db: Session, user: User | None, want_ai: bo
         repository_score=repo_score,
         readme_score=readme_score,
         ai_suggestions=ai_suggestions,
-        tier_used=(user.tier.value if user else "free"),
+        tier_used="nvidia" if want_ai else "standard",
     )
 
 
@@ -82,20 +74,16 @@ def _analyze_username(username: str, db: Session, user: User | None, want_ai: bo
 def analyze_profile(
     username: str,
     ai: bool = False,
-    db: Session = Depends(get_db),
-    user: User | None = Depends(get_current_user),
 ):
-    return _analyze_username(username, db, user, want_ai=ai)
+    return _analyze_username(username, want_ai=ai)
 
 
 @router.post("/compare", response_model=CompareResponse)
 def compare_profiles(
     payload: CompareRequest,
-    db: Session = Depends(get_db),
-    user: User | None = Depends(get_current_user),
 ):
-    a = _analyze_username(payload.user_a, db, user, want_ai=False)
-    b = _analyze_username(payload.user_b, db, user, want_ai=False)
+    a = _analyze_username(payload.user_a, want_ai=False)
+    b = _analyze_username(payload.user_b, want_ai=False)
 
     a_total = a.repository_score.total + (a.readme_score.total if a.readme_score else 0)
     b_total = b.repository_score.total + (b.readme_score.total if b.readme_score else 0)

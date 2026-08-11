@@ -1,143 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GitHub Intel — AI-Powered GitHub Analyzer | Arush Labs</title>
-<meta name="description" content="Analyze any GitHub profile — repository health, README score, and AI-powered improvement suggestions. Free to start." />
-<meta property="og:title" content="GitHub Intel — AI-Powered GitHub Analyzer" />
-<meta property="og:description" content="Repository health scoring, README scoring, and AI suggestions for any public GitHub profile." />
-<meta property="og:type" content="website" />
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>GitHub Intel — NVIDIA Nemotron Review</title>
+  <meta name="description" content="A focused GitHub profile analyzer with NVIDIA Nemotron-powered developer feedback.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <nav class="nav shell">
+    <a class="brand" href="/"><span class="brand-mark">⌁</span> GitHub Intel</a>
+    <span class="provider"><i></i> NVIDIA NIM · Nemotron</span>
+  </nav>
 
-<nav class="site-nav">
-  <div class="wrap">
-    <a href="#home" class="brand"><span class="mark">GI</span> GitHub Intel</a>
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#demo">Live Demo</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="https://arushkumar-aiml.github.io" target="_blank" rel="noopener">Arush Labs</a>
-    </div>
-    <a class="nav-cta" href="#demo">Try it free →</a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-  </div>
-  <div class="mobile-menu">
-    <a href="#home">Home</a>
-    <a href="#demo">Live Demo</a>
-    <a href="#features">Features</a>
-    <a href="#pricing">Pricing</a>
-  </div>
-</nav>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">DEVELOPER INTELLIGENCE</p>
+      <h1>Make your GitHub<br><em>impossible to ignore.</em></h1>
+      <p class="intro">A crisp health check for any public developer profile, finished with actionable feedback from NVIDIA Nemotron.</p>
+    </section>
 
-<header class="hero" id="home">
-  <div class="wrap hero-inner">
-    <span class="badge-pill">✦ From Arush Labs</span>
-    <h1>Know exactly how your <span class="accent">GitHub profile</span> stacks up.</h1>
-    <p class="lede">Repository health scoring, README scoring, and AI-powered suggestions — for your profile or any public GitHub user.</p>
-    <div class="cta-row center" style="margin-bottom:1rem;">
-      <a class="btn btn-primary" href="#demo">Try it free →</a>
-      <a class="btn btn-ghost" href="#pricing">See pricing</a>
-    </div>
-  </div>
-</header>
-
-<section class="section" id="demo">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Live demo</div>
-      <h2>Analyze any GitHub username</h2>
-      <p>Free tier · no signup required for a quick look</p>
-    </div>
-
-    <div class="demo-box">
-      <div class="demo-input-row">
-        <input type="text" id="username-input" placeholder="e.g. torvalds" autocomplete="off">
-        <button class="btn btn-primary" id="analyze-btn">Analyze</button>
+    <section class="analyzer" aria-labelledby="analyze-title">
+      <div class="analyzer-head">
+        <div><p class="eyebrow">01 / ANALYZE</p><h2 id="analyze-title">Drop in a username</h2></div>
+        <span class="live-dot">Live GitHub data</span>
       </div>
-      <div class="demo-loading" id="demo-loading">Fetching profile data…</div>
-      <div class="demo-error" id="demo-error"></div>
-      <div class="demo-results glass" id="demo-results" style="padding:1.75rem;"></div>
-    </div>
-  </div>
-</section>
+      <form id="analyze-form" class="search-row">
+        <label class="input-wrap" for="username-input"><span>github.com/</span><input id="username-input" name="username" placeholder="octocat" autocomplete="off" required></label>
+        <button id="analyze-btn" class="button" type="submit"><span>Run analysis</span><b>↗</b></button>
+      </form>
+      <label class="ai-toggle"><input id="ai-toggle" type="checkbox" checked><span class="toggle-ui"></span><span>Include NVIDIA Nemotron review</span></label>
+      <p class="hint">Uses public GitHub data only. Your NVIDIA API key stays on the server.</p>
+      <div id="demo-loading" class="loading" role="status"><span></span> Reading signals from GitHub…</div>
+      <div id="demo-error" class="message error" role="alert"></div>
+    </section>
 
-<section class="section section-alt" id="features">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Features</div>
-      <h2>What GitHub Intel checks</h2>
-    </div>
-    <div class="card-grid" data-reveal>
-      <div class="p-card"><div class="p-icon">👤</div><h3>Profile Analysis</h3><p class="desc">Followers, repos, account age, and activity at a glance.</p></div>
-      <div class="p-card"><div class="p-icon">💚</div><h3>Repository Health</h3><p class="desc">A transparent 0–100 score based on real, explainable factors — not a black box.</p></div>
-      <div class="p-card"><div class="p-icon">📄</div><h3>README Score</h3><p class="desc">Checks for installation docs, usage examples, license, and structure.</p></div>
-      <div class="p-card"><div class="p-icon">🤖</div><h3>AI Suggestions</h3><p class="desc">Claude-generated, specific improvement suggestions — Pro & Enterprise.</p></div>
-      <div class="p-card"><div class="p-icon">⚔️</div><h3>Compare Users</h3><p class="desc">Side-by-side comparison of two GitHub profiles.</p></div>
-      <div class="p-card"><div class="p-icon">🔑</div><h3>API Access</h3><p class="desc">Every account gets an API key — script it, embed it, automate it.</p></div>
-    </div>
-  </div>
-</section>
+    <section id="demo-results" class="results" aria-live="polite"></section>
 
-<section class="section" id="pricing">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Pricing</div>
-      <h2>Start free, upgrade when you need more</h2>
-    </div>
-    <div class="pricing-grid" data-reveal>
-      <div class="price-card">
-        <h3>Free</h3>
-        <div class="amount">$0<span class="per"> forever</span></div>
-        <ul>
-          <li>20 analyses / day</li>
-          <li>Repository & README scoring</li>
-          <li>Profile comparison</li>
-          <li>CLI access</li>
-        </ul>
-        <a class="btn btn-ghost" href="#demo">Try it free</a>
+    <section class="how-it-works">
+      <div><p class="eyebrow">WHAT GETS MEASURED</p><h2>Signal, not noise.</h2></div>
+      <div class="signal-list">
+        <article><span>01</span><div><h3>Repository quality</h3><p>Stars, activity, issues and project completeness create a transparent health score.</p></div></article>
+        <article><span>02</span><div><h3>README clarity</h3><p>Documentation essentials are checked on your strongest public repository.</p></div></article>
+        <article><span>03</span><div><h3>Nemotron review</h3><p>NVIDIA NIM turns the real profile signals into focused next steps.</p></div></article>
       </div>
-      <div class="price-card featured">
-        <h3>Pro</h3>
-        <div class="amount">$15<span class="per"> / month</span></div>
-        <ul>
-          <li>1,000 analyses / day</li>
-          <li>AI-powered suggestions</li>
-          <li>API key access</li>
-          <li>Priority rate limits</li>
-        </ul>
-        <button class="btn btn-primary" data-plan="pro" onclick="startCheckout('pro')">Upgrade to Pro</button>
-      </div>
-      <div class="price-card">
-        <h3>Enterprise</h3>
-        <div class="amount">$49<span class="per"> / month</span></div>
-        <ul>
-          <li>100,000 analyses / day</li>
-          <li>AI-powered suggestions</li>
-          <li>Team API keys</li>
-          <li>Priority support</li>
-        </ul>
-        <button class="btn btn-ghost" data-plan="enterprise" onclick="startCheckout('enterprise')">Upgrade to Enterprise</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot-row">
-    <p>© 2026 GitHub Intel · An Arush Labs product</p>
-    <div class="foot-links">
-      <a href="https://github.com/arushkumar-aiml/GitHub-Intel-AI" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:hello@arushlabs.com">Contact</a>
-    </div>
-  </div>
-</footer>
-
-<script src="js/main.js"></script>
+    </section>
+  </main>
+  <footer class="shell"><span>GitHub Intel</span><span>Powered by NVIDIA Nemotron</span></footer>
+  <script src="/static/js/main.js"></script>
 </body>
 </html>

@@ -2,14 +2,14 @@
 GitHub Intel AI — FastAPI application entrypoint.
 Run locally: uvicorn app.main:app --reload
 """
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
-from app.core.database import Base, engine
-from routers import auth, analyze, billing
-
-# Create DB tables if they don't exist yet
-Base.metadata.create_all(bind=engine)
+from routers import analyze
 
 app = FastAPI(
     title="GitHub Intel AI",
@@ -25,14 +25,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth.router)
 app.include_router(analyze.router)
-app.include_router(billing.router)
+
+frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/static", StaticFiles(directory=frontend_dir), name="static")
 
 
 @app.get("/")
 def root():
-    return {"status": "ok", "service": "GitHub Intel AI"}
+    return FileResponse(frontend_dir / "index.html")
 
 
 @app.get("/health")
